@@ -1,0 +1,150 @@
+@'
+>> {
+>>   "name": "aimee-cecilia-a-chegada",
+>>   "version": "1.0.0",
+>>   "type": "module",
+>>   "main": "src/server.js",
+>>   "scripts": {
+>>     "start": "node src/server.js",
+>>     "dev": "node --watch src/server.js"
+>>   },
+>>   "dependencies": {
+>>     "dotenv": "^17.0.0",
+>>     "express": "^5.0.0"
+>>   }
+>> }
+>> '@ | Set-Content -Path "package.json" -Encoding UTF8
+>> 
+>> @"
+>> node_modules/
+>> .env
+>> *.db
+>> *.sqlite
+>> "@ | Set-Content -Path ".gitignore" -Encoding UTF8
+>> 
+>> "PORT=3000" | Set-Content -Path ".env" -Encoding UTF8
+>> 
+>> @'
+>> import express from "express";
+>> import dotenv from "dotenv";
+>> import path from "path";
+>> import { fileURLToPath } from "url";
+>> 
+>> dotenv.config();
+>> 
+>> const app = express();
+>> const PORT = process.env.PORT || 3000;
+>> 
+>> const __filename = fileURLToPath(import.meta.url);
+>> const __dirname = path.dirname(__filename);
+>> 
+>> app.use(express.json());
+>> app.use(express.urlencoded({ extended: true }));
+>> app.use(express.static(path.join(__dirname, "../public")));
+>> 
+>> app.get("/api/status", (req, res) => {
+>>   res.json({
+>>     projeto: "Aimée Cecília — A Chegada!",
+>>     status: "Online"
+>>   });
+>> });
+>> 
+>> app.listen(PORT, () => {
+>>   console.log(`Servidor rodando em http://localhost:${PORT}`);
+>> });
+>> '@ | Set-Content -Path "src\server.js" -Encoding UTF8
+>> 
+>> @'
+>> <!DOCTYPE html>
+>> <html lang="pt-BR">
+>> <head>
+>>   <meta charset="UTF-8" />
+>>   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+>>   <title>Aimée Cecília — A Chegada!</title>
+>>   <link rel="stylesheet" href="/css/style.css" />
+>> </head>
+>> <body>
+>>   <main class="container">
+>>     <div class="coroa">♕</div>
+>>     <h1>Aimée Cecília</h1>
+>>     <h2>A Chegada!</h2>
+>>     <div class="linha"></div>
+>>     <p>
+>>       Uma nova vida está chegando, e queremos compartilhar cada pedacinho
+>>       dessa felicidade com você.
+>>     </p>
+>>     <section class="entrada">
+>>       <label for="nome">Como podemos chamar você?</label>
+>>       <input type="text" id="nome" placeholder="Digite seu nome" />
+>>       <button type="button" onclick="entrar()">ENTRAR NO SHOPPING</button>
+>>     </section>
+>>     <footer>Feito com amor para nossa pequena princesa ♥</footer>
+>>   </main>
+>>   <script src="/js/script.js"></script>
+>> </body>
+>> </html>
+>> '@ | Set-Content -Path "public\index.html" -Encoding UTF8
+>> 
+>> @'
+>> * { margin: 0; padding: 0; box-sizing: border-box; }
+>> body {
+>>   background: #F5EFE6;
+>>   font-family: Georgia, serif;
+>>   color: #A66B55;
+>>   min-height: 100vh;
+>>   display: flex;
+>>   align-items: center;
+>>   justify-content: center;
+>>   padding: 20px;
+>> }
+>> .container {
+>>   background: #FFFFFF;
+>>   max-width: 550px;
+>>   width: 100%;
+>>   padding: 45px 30px;
+>>   text-align: center;
+>>   border-radius: 25px;
+>>   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.07);
+>> }
+>> .coroa { font-size: 55px; color: #D4AF37; }
+>> h1 { font-size: 43px; color: #D88C8C; margin-top: 15px; }
+>> h2 { font-size: 30px; color: #D4AF37; font-weight: normal; margin-top: 10px; }
+>> .linha { width: 100px; height: 2px; background: #D4AF37; margin: 25px auto; }
+>> p { font-size: 17px; line-height: 1.7; margin-bottom: 30px; }
+>> .entrada label { display: block; margin-bottom: 12px; font-size: 16px; }
+>> input {
+>>   width: 100%;
+>>   padding: 16px;
+>>   border: 1px solid #F8D7E1;
+>>   border-radius: 10px;
+>>   font-size: 16px;
+>>   outline: none;
+>> }
+>> button {
+>>   width: 100%;
+>>   padding: 17px;
+>>   margin-top: 15px;
+>>   border: none;
+>>   border-radius: 10px;
+>>   background: #D4AF37;
+>>   color: #FFFFFF;
+>>   font-weight: bold;
+>>   cursor: pointer;
+>>   letter-spacing: 1px;
+>> }
+>> button:hover { background: #BD9630; }
+>> footer { margin-top: 35px; font-size: 13px; color: #B88D7A; }
+>> '@ | Set-Content -Path "public\css\style.css" -Encoding UTF8
+>> 
+>> @'
+>> function entrar() {
+>>   const nome = document.getElementById("nome").value.trim();
+>>   if (!nome) {
+>>     alert("Por favor, informe seu nome!");
+>>     return;
+>>   }
+>>   localStorage.setItem("aimee_convidado", nome);
+>>   alert(`Seja muito bem-vindo(a), ${nome}! ❤️`);
+>> }
+>> '@ | Set-Content -Path "public\js\script.js" -Encoding UTF8
+PS C:\Users\bruno\OneDrive\Área de Trabalho\Aimee-Cecilia-A-Chegada> 

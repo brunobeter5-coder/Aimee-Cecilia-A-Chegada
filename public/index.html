@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aimée Cecília — A Chegada!</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://sdk.mercadopago.com/js/v2"></script>
+</head>
+<body>
+  <main id="tela-entrada" class="entrada-wrapper">
+    <div class="container">
+      <div class="coroa">♕</div>
+      <h1>Aimée Cecília</h1>
+      <h2>A Chegada!</h2>
+      <div class="linha"></div>
+      <p>
+        Uma nova vida está chegando, e queremos compartilhar cada pedacinho
+        dessa felicidade com você.
+      </p>
+      <section class="entrada">
+        <label for="nome">Como podemos chamar você?</label>
+        <input type="text" id="nome" placeholder="Digite seu nome" autocomplete="name" />
+        <input type="text" id="apelido" placeholder="Apelido no ranking (opcional)" autocomplete="nickname" />
+        <button type="button" id="btn-entrar" onclick="entrar()">ENTRAR NO SHOPPING</button>
+      </section>
+      <footer>Feito com amor para nossa pequena princesa ♥</footer>
+    </div>
+  </main>
+
+  <div id="tela-shopping" class="shopping hidden">
+    <header class="topo">
+      <div class="topo-info">
+        <span class="coroa-mini">♕</span>
+        <div>
+          <strong>Aimée Cecília</strong>
+          <small id="saudacao">Bem-vindo(a)!</small>
+        </div>
+      </div>
+      <button class="btn-carrinho" type="button" onclick="toggleCarrinho()" aria-label="Abrir carrinho">
+        🛒 <span id="qtd-carrinho">0</span>
+      </button>
+    </header>
+
+    <section class="aviso-lista">
+      Lista de presentes virtual: cada item é uma referência do que compraremos com o valor arrecadado para nossa princesa.
+    </section>
+
+    <nav id="categorias" class="categorias" aria-label="Categorias de presentes"></nav>
+
+    <main id="catalogo" class="catalogo"></main>
+
+    <section class="ranking-section">
+      <h2>🏆 Ranking dos Padrinhos</h2>
+      <p class="ranking-sub">Atualizado automaticamente após confirmação do pagamento.</p>
+      <div id="ranking-lista" class="ranking-lista"></div>
+    </section>
+
+    <div id="carrinho-backdrop" class="backdrop hidden" onclick="toggleCarrinho()"></div>
+
+    <aside id="carrinho-drawer" class="checkout-modal hidden" aria-label="Finalize sua compra">
+      <div class="checkout-header">
+        <h2>Finalize seu presente</h2>
+        <button type="button" class="btn-fechar" onclick="toggleCarrinho()" aria-label="Fechar checkout">✕</button>
+      </div>
+
+      <div class="checkout-grid">
+        <div class="checkout-left">
+          <div class="checkout-card">
+            <h3 class="checkout-card-title">Seus presentes</h3>
+            <div id="carrinho-itens" class="checkout-itens"></div>
+          </div>
+
+          <div class="checkout-card">
+            <h3 class="checkout-card-title">Meios de pagamento</h3>
+            <p class="checkout-hint">Escolha Pix (qualquer banco) ou Cartão de Crédito parcelado.</p>
+
+            <div id="brick-wrapper" class="hidden">
+              <div id="paymentBrick_container"></div>
+            </div>
+
+            <div id="pix-box" class="pix-box hidden">
+              <p class="pix-titulo">Pague com Pix para confirmar seu presente:</p>
+
+              <img id="pix-img" alt="QR Code Pix" class="pix-img" />
+
+              <div class="pix-barcode-box">
+                <small class="pix-label">Código de barras / referência</small>
+                <svg id="pix-barcode" class="pix-barcode" aria-label="Código de barras de referência Pix"></svg>
+                <code id="pix-barcode-texto" class="pix-barcode-texto"></code>
+              </div>
+
+              <div class="pix-copia-box">
+                <small class="pix-label">Pix Copia e Cola</small>
+                <textarea id="pix-copia" readonly rows="3" class="pix-textarea" aria-label="Código Pix Copia e Cola"></textarea>
+                <button type="button" class="btn-add" onclick="copiarPix()">COPIAR CÓDIGO PIX</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-right">
+          <div class="checkout-summary">
+            <h3>Resumo da compra</h3>
+
+            <div class="summary-row">
+              <span>Presentes</span>
+              <span id="summary-subtotal">R$ 0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Entrega</span>
+              <span class="summary-free">Digital • Grátis</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+              <span>Total</span>
+              <strong id="carrinho-total">R$ 0,00</strong>
+            </div>
+
+            <button type="button" id="btn-finalizar" class="btn-finalizar" onclick="finalizarPedido()">
+              Pagar e finalizar
+            </button>
+            <p class="summary-secure">🔒 Pagamento seguro processado pelo Mercado Pago</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

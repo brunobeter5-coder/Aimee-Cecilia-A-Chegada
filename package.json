@@ -1,0 +1,16 @@
+{
+  "name": "aimee-cecilia-a-chegada",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.0.0",
+    "express": "^5.0.0",
+    "mercadopago": "^3.7.0"
+  }
+}
