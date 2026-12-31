@@ -51,8 +51,8 @@
     <main id="catalogo" class="catalogo"></main>
 
     <section class="ranking-section">
-      <h2>🏆 Ranking dos Padrinhos</h2>
-      <p class="ranking-sub">Atualizado automaticamente após confirmação do pagamento.</p>
+      <h2>💖 Quem já participou</h2>
+      <p class="ranking-sub">Obrigado a todos que já confirmaram seu carinho para a Aimée Cecília.</p>
       <div id="ranking-lista" class="ranking-lista"></div>
     </section>
 
@@ -95,6 +95,20 @@
                 <textarea id="pix-copia" readonly rows="3" class="pix-textarea" aria-label="Código Pix Copia e Cola"></textarea>
                 <button type="button" class="btn-add" onclick="copiarPix()">COPIAR CÓDIGO PIX</button>
               </div>
+            </div>
+
+            <div id="pos-pagamento-mensagem" class="pix-box hidden" aria-live="polite">
+              <p class="pix-titulo">Pagamento confirmado! Deixe uma mensagem para nós e para a Aimée Cecília:</p>
+              <textarea
+                id="mensagem-aimee"
+                rows="3"
+                class="pix-textarea"
+                placeholder="Escreva aqui seu recado de carinho para os papais e para a nossa princesa..."
+              ></textarea>
+              <button type="button" id="btn-enviar-mensagem" class="btn-add" onclick="enviarMensagemPosPagamento()">
+                ENVIAR MENSAGEM
+              </button>
+              <p id="status-mensagem-aimee" class="checkout-hint"></p>
             </div>
           </div>
         </div>

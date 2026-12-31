@@ -1,5 +1,4 @@
-﻿
-let produtos = [];
+﻿let produtos = [];
 let carrinho = [];
 
 try {
@@ -266,7 +265,7 @@ function renderizarCatalogo() {
 
                     <div class="progresso-texto">
                       Arrecadado: ${moeda(arrecadado)}
-                      • Restante: ${moeda(restante)}
+- Restante: ${moeda(restante)}
                     </div>
                   </div>
 
@@ -433,7 +432,7 @@ function toggleCarrinho() {
 }
 
 /*
-  RANKING
+  QUEM JÁ PARTICIPOU (SEM VALORES)
 */
 
 async function carregarRanking() {
@@ -447,7 +446,7 @@ async function carregarRanking() {
     if (!Array.isArray(ranking) || !ranking.length) {
       box.innerHTML = `
         <p style="color:#9A7262;font-size:14px;">
-          Ainda não há pagamentos confirmados. Seja o primeiro!
+          Ainda não há participações confirmadas. Seja o primeiro!
         </p>
       `;
       return;
@@ -455,18 +454,15 @@ async function carregarRanking() {
 
     box.innerHTML = ranking
       .map(
-        (r, idx) => `
+        (r) => `
           <div class="ranking-item">
-            <span>
-              ${idx + 1}º — ${escapeHtml(r.participante)}
-            </span>
-            <strong>${moeda(r.total_gasto)}</strong>
+            <span>💖 ${escapeHtml(r.participante || r.nome || "Convidado")}</span>
           </div>
         `
       )
       .join("");
   } catch (err) {
-    console.error("Erro no ranking:", err);
+    console.error("Erro ao carregar participantes:", err);
   }
 }
 
@@ -550,6 +546,12 @@ async function mostrarTelaSucesso(pedidoId) {
   elemento("btn-finalizar")?.classList.add("hidden");
   elemento("sucesso-box")?.classList.remove("hidden");
 
+  const boxMsg = elemento("pos-pagamento-mensagem");
+  if (boxMsg) {
+    boxMsg.classList.remove("hidden");
+    elemento("mensagem-aimee")?.focus();
+  }
+
   await removerBrick();
 
   await Promise.allSettled([
@@ -562,20 +564,33 @@ async function mostrarTelaSucesso(pedidoId) {
   MURAL DE CARINHO
 */
 
-async function enviarCarinho() {
-  const txt = elemento("msg-carinho");
+async function enviarMensagemPosPagamento() {
+  const txt = elemento("mensagem-aimee") || elemento("msg-carinho");
+  const statusEl = elemento("status-mensagem-aimee");
+  const btn = elemento("btn-enviar-mensagem");
+
   if (!txt) return;
 
   const texto = txt.value.trim();
 
   if (!texto) {
-    mostrarErro("Escreva uma mensagem carinhosa primeiro!");
+    if (statusEl) {
+      statusEl.textContent = "Escreva uma mensagem carinhosa antes de enviar.";
+    } else {
+      mostrarErro("Escreva uma mensagem carinhosa primeiro!");
+    }
+    txt.focus();
     return;
   }
 
   const convidado = JSON.parse(
     localStorage.getItem("aimee_convidado") || "null"
   );
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "ENVIANDO...";
+  }
 
   try {
     const resp = await fetch("/api/mensagens", {
@@ -595,10 +610,27 @@ async function enviarCarinho() {
 
     await carregarMensagens();
 
-    alert("Seu carinho foi publicado no mural da Aimée! ♥");
+    if (statusEl) {
+      statusEl.textContent = "Seu carinho foi enviado para nós e para a Aimée Cecília! ♥";
+    } else {
+      alert("Seu carinho foi publicado no mural da Aimée! ♥");
+    }
   } catch (err) {
-    mostrarErro(err.message);
+    if (statusEl) {
+      statusEl.textContent = err.message || "Não foi possível enviar sua mensagem.";
+    } else {
+      mostrarErro(err.message);
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "ENVIAR MENSAGEM";
+    }
   }
+}
+
+async function enviarCarinho() {
+  return enviarMensagemPosPagamento();
 }
 
 async function carregarMensagens() {
@@ -702,6 +734,7 @@ async function finalizarPedido() {
 
     elemento("pix-box")?.classList.add("hidden");
     elemento("sucesso-box")?.classList.add("hidden");
+    elemento("pos-pagamento-mensagem")?.classList.add("hidden");
 
     await removerBrick();
 
