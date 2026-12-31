@@ -56,6 +56,10 @@ db.exec(`
 
 const catalogoInicial = [
   ["Fralda Pampers Confort Sec Mega P (50 un.)", "Fraldas", "Pacote mega com absorção até 12h.", 81.90, 0, "/img/pampers-confort-sec.jpg"],
+  ["Fralda Pampers Confort Sec Mega M", "Fraldas", "Pacote mega com absorção até 12h (tamanho M).", 81.90, 0, "/img/pampers-confort-sec.jpg"],
+  ["Fralda Pampers Confort Sec Mega G", "Fraldas", "Pacote mega com absorção até 12h (tamanho G).", 84.90, 0, "/img/pampers-confort-sec.jpg"],
+  ["Fralda Pampers Confort Sec Mega GG", "Fraldas", "Pacote mega com absorção até 12h (tamanho GG).", 89.90, 0, "/img/pampers-confort-sec.jpg"],
+  ["Berço (Enxoval da Aimée Cecília)", "Quarto", "Único item que falta do enxoval da nossa princesa.", 399.00, 1, "/img/estoque-coletivo.jpg"],
   ["Fórmula Infantil NAN Supreme Pro 1 (800g)", "Alimentação", "Fórmula infantil de 0 a 6 meses.", 138.99, 0, "/img/nan-supreme-1.jpg"],
   ["Sabonete Líquido Johnson's Baby 400ml", "Banho & Limpeza", "Cabeça aos pés, fórmula suave.", 44.99, 0, "/img/johnsons-sabonete.jpg"],
   ["Kit Banho Granado Bebê (Shampoo, Talco e Sab.)", "Banho & Limpeza", "Conjunto tradicional para banho e pós-banho.", 133.90, 0, "/img/granado-kit-banho.jpg"],
