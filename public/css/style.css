@@ -329,3 +329,39 @@ footer { margin-top: 28px; font-size: 13px; color: #B88D7A; }
   .checkout-grid { grid-template-columns: 1fr; }
   .checkout-modal { padding: 14px; }
 }
+/* ÁLBUM DOS PAPAIS */
+.album-janela {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-top: 12px;
+}
+
+.album-trilho {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: deslizarDireita 45s linear infinite;
+}
+
+.album-trilho:hover {
+  animation-play-state: paused;
+}
+
+.album-trilho img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+@keyframes deslizarDireita {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
