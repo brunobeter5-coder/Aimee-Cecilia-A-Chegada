@@ -93,11 +93,18 @@ function mostrarCartaBoasVindas(convidado) {
     return;
   }
 
-  const nomeExibicao = (convidado.apelido || convidado.nome || "nosso convidado especial").trim();
+  const nomeBruto = (convidado.apelido || convidado.nome || "nosso convidado especial").trim();
+  const nomeExibicao = nomeBruto.charAt(0).toUpperCase() + nomeBruto.slice(1);
+
   if (destaque) destaque.textContent = nomeExibicao;
   if (mensagem) {
-    mensagem.textContent =
-      `${nomeExibicao}, que alegria ter você aqui! Cada detalhe deste cantinho foi preparado com amor para a chegada da Aimée Cecília. Sinta-se em casa para escolher um carinho ou deixar seu abraço.`;
+    const seguro = typeof escapeHtml === "function" ? escapeHtml(nomeExibicao) : nomeExibicao;
+    mensagem.innerHTML =
+      `<strong>${seguro}</strong>, se você recebeu este convite, não foi por acaso. ` +
+      `Você tem um lugar muito especial na nossa história e na nossa vida.<br><br>` +
+      `A chegada da <strong>Aimée Cecília</strong> está transformando tudo em amor, e queremos que ela ` +
+      `cresça cercada por pessoas que realmente importam para nós — assim como você.<br><br>` +
+      `Obrigado por caminhar com a gente nesse momento tão único. Sinta-se em casa!`;
   }
 
   elemento("tela-entrada")?.classList.add("hidden");
