@@ -468,3 +468,8 @@ footer { margin-top: 28px; font-size: 13px; color: #B88D7A; }
   font-weight: 600;
   cursor: pointer;
 }
+.mural-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}

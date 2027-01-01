@@ -1105,3 +1105,66 @@ if (convidadoSalvo) {
     localStorage.removeItem("aimee_convidado");
   }
 }
+
+async function enviarMensagemMural() {
+  const txt = elemento("mensagem-mural");
+  const statusEl = elemento("status-mensagem-mural");
+  const btn = elemento("btn-enviar-mural");
+
+  if (!txt) return;
+
+  const texto = txt.value.trim();
+  if (!texto) {
+    if (statusEl) statusEl.textContent = "Escreva um recado antes de enviar.";
+    txt.focus();
+    return;
+  }
+
+  const convidado = JSON.parse(
+    localStorage.getItem("aimee_convidado") || "null"
+  );
+  const autor = (convidado?.apelido || convidado?.nome || "Convidado").trim();
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "ENVIANDO...";
+  }
+  if (statusEl) statusEl.textContent = "";
+
+  try {
+    const resp = await fetch("/api/mensagens", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        texto,
+        autor,
+        convidadoId: convidado?.id || null
+      })
+    });
+
+    const dados = await lerResposta(resp);
+    txt.value = "";
+    if (statusEl) statusEl.textContent = "Recado publicado no mural com carinho!";
+
+    if (typeof carregarMensagens === "function") {
+      await carregarMensagens();
+    } else {
+      const box = elemento("mural-mensagens");
+      if (box) {
+        const item = document.createElement("div");
+        item.className = "ranking-item";
+        const nomeSeguro = typeof escapeHtml === "function" ? escapeHtml(dados.autor || autor) : (dados.autor || autor);
+        const textoSeguro = typeof escapeHtml === "function" ? escapeHtml(dados.texto || texto) : (dados.texto || texto);
+        item.innerHTML = `<strong>${nomeSeguro}</strong><p>${textoSeguro}</p>`;
+        box.prepend(item);
+      }
+    }
+  } catch (err) {
+    if (statusEl) statusEl.textContent = err.message || "Não foi possível enviar o recado.";
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "DEIXAR RECADO NO MURAL";
+    }
+  }
+}

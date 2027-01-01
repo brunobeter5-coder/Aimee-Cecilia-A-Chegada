@@ -80,6 +80,20 @@
     <section class="ranking-section">
       <h2>💌 Mural de Carinhos</h2>
       <p class="ranking-sub">Mensagens enviadas para os papais e para a Aimée Cecília.</p>
+            <div class="mural-form">
+        <textarea
+          id="mensagem-mural"
+          rows="3"
+          maxlength="600"
+          class="pix-textarea"
+          placeholder="Escreva um recado especial para os papais e para a Aimée Cecília..."
+        ></textarea>
+        <button type="button" id="btn-enviar-mural" class="btn-add" onclick="enviarMensagemMural()">
+          DEIXAR RECADO NO MURAL
+        </button>
+        <p id="status-mensagem-mural" class="checkout-hint" aria-live="polite"></p>
+      </div>
+
       <div id="mural-mensagens" class="ranking-lista"></div>
     </section>
     <section class="ranking-section album-section">
@@ -210,4 +224,5 @@
   <script src="/js/script.js"></script>
 </body>
 </html>
+
 
