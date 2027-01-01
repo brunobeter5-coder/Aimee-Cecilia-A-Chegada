@@ -80,6 +80,71 @@ async function lerResposta(resp) {
 /*
   ENTRADA DO CONVIDADO
 */
+function mostrarCartaBoasVindas(convidado) {
+  const overlay = elemento("tela-carta");
+  const envelope = elemento("carta-envelope");
+  const destaque = elemento("carta-nome-destaque");
+  const mensagem = elemento("carta-mensagem");
+  const btnEntrar = elemento("btn-entrar-loja");
+  const btnPular = elemento("btn-pular-carta");
+
+  if (!overlay || !envelope) {
+    abrirShopping(convidado);
+    return;
+  }
+
+  const nomeExibicao = (convidado.apelido || convidado.nome || "nosso convidado especial").trim();
+  if (destaque) destaque.textContent = nomeExibicao;
+  if (mensagem) {
+    mensagem.textContent =
+      `${nomeExibicao}, que alegria ter você aqui! Cada detalhe deste cantinho foi preparado com amor para a chegada da Aimée Cecília. Sinta-se em casa para escolher um carinho ou deixar seu abraço.`;
+  }
+
+  elemento("tela-entrada")?.classList.add("hidden");
+  overlay.classList.remove("hidden", "is-fechando");
+
+  let progresso = 0.08;
+  let touchY = null;
+  let finalizado = false;
+
+  const aplicarProgresso = (delta) => {
+    if (finalizado) return;
+    progresso = Math.max(0, Math.min(1, progresso + delta));
+    envelope.style.setProperty("--expand", progresso.toFixed(3));
+    if (progresso >= 0.96) finalizar();
+  };
+
+  const onWheel = (e) => aplicarProgresso(e.deltaY / 520);
+  const onTouchStart = (e) => { touchY = e.touches[0]?.clientY ?? null; };
+  const onTouchMove = (e) => {
+    if (touchY === null) return;
+    const atual = e.touches[0]?.clientY ?? touchY;
+    aplicarProgresso((touchY - atual) / 260);
+    touchY = atual;
+  };
+
+  function finalizar() {
+    if (finalizado) return;
+    finalizado = true;
+    overlay.removeEventListener("wheel", onWheel);
+    overlay.removeEventListener("touchstart", onTouchStart);
+    overlay.removeEventListener("touchmove", onTouchMove);
+    overlay.classList.add("is-fechando");
+    setTimeout(() => {
+      overlay.classList.add("hidden");
+      overlay.classList.remove("is-fechando");
+      abrirShopping(convidado);
+    }, 320);
+  }
+
+  aplicarProgresso(0);
+  overlay.addEventListener("wheel", onWheel, { passive: true });
+  overlay.addEventListener("touchstart", onTouchStart, { passive: true });
+  overlay.addEventListener("touchmove", onTouchMove, { passive: true });
+
+  if (btnEntrar) btnEntrar.onclick = finalizar;
+  if (btnPular) btnPular.onclick = finalizar;
+}
 
 async function entrar() {
   const nomeInput = elemento("nome");
@@ -111,7 +176,7 @@ async function entrar() {
 
     localStorage.setItem("aimee_convidado", JSON.stringify(dados));
 
-    await abrirShopping(dados);
+    mostrarCartaBoasVindas(dados);
   } catch (err) {
     mostrarErro(err.message);
   } finally {

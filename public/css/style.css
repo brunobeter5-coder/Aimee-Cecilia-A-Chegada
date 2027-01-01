@@ -364,4 +364,107 @@ footer { margin-top: 28px; font-size: 13px; color: #B88D7A; }
   100% {
     transform: translateX(0);
   }
+}.carta-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #fff7f2, #f1e3da);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.carta-overlay.hidden {
+  display: none;
+}
+
+.carta-overlay.is-fechando {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carta-palco {
+  width: min(560px, 100%);
+  display: grid;
+  gap: 12px;
+}
+
+.carta-pular {
+  justify-self: end;
+  background: transparent;
+  border: 0;
+  color: #6b4f45;
+  cursor: pointer;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.carta-envelope {
+  --expand: 0;
+  transform: scale(calc(0.92 + var(--expand) * 0.1));
+  transition: transform 0.18s ease-out;
+  perspective: 900px;
+}
+
+.carta-aba {
+  height: calc(56px * (1 - var(--expand)));
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(135deg, #e7cfc3, #d8b8a8);
+  transform-origin: bottom;
+  transform: rotateX(calc(var(--expand) * 165deg));
+  transition: transform 0.2s ease-out, height 0.2s ease-out;
+}
+
+.carta-folha {
+  background: #fffdf9;
+  border-radius: 0 0 20px 20px;
+  padding: calc(24px + var(--expand) * 14px);
+  box-shadow: 0 24px 60px rgba(60, 35, 25, 0.16);
+  text-align: center;
+}
+
+.carta-selo {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  color: #7c5648;
+}
+
+.carta-folha h2 {
+  margin: 0 0 12px;
+  color: #4a2e25;
+}
+
+.carta-texto {
+  line-height: 1.6;
+  color: #5a423a;
+  margin-bottom: 16px;
+}
+
+.carta-assinatura {
+  font-style: italic;
+  color: #8c5846;
+  margin-bottom: 20px;
+}
+
+.carta-acoes {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+}
+
+.carta-dica {
+  font-size: 0.85rem;
+  color: #8b7168;
+}
+
+.carta-btn-entrar {
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 0;
+  background: #8c5846;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
 }
