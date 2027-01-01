@@ -473,3 +473,130 @@ footer { margin-top: 28px; font-size: 13px; color: #B88D7A; }
   gap: 10px;
   margin-bottom: 16px;
 }
+
+/* === MURAL DE CARINHOS: ESTILO CARTA === */
+.mural-form {
+  display: grid;
+  gap: 12px;
+  margin: 18px auto 26px;
+  padding: 22px 20px 20px;
+  max-width: 620px;
+  background: linear-gradient(180deg, #fffdf9 0%, #faf1e8 100%);
+  border: 1px solid #e6d1c3;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(84, 52, 38, 0.1);
+  position: relative;
+}
+
+.mural-form::before {
+  content: "💌 Escreva sua cartinha para os papais e para a Aimée";
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #7c5648;
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #e2cab9;
+}
+
+.mural-form .pix-textarea {
+  background: #fffdfb;
+  border: 1px solid #dfc6b6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #4a2e25;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mural-form .pix-textarea:focus {
+  outline: none;
+  border-color: #b07d67;
+  box-shadow: 0 0 0 3px rgba(176, 125, 103, 0.18);
+}
+
+#btn-enviar-mural {
+  justify-self: center;
+  padding: 11px 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #9a6350, #7c4d3d);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(124, 77, 61, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-enviar-mural:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(124, 77, 61, 0.3);
+}
+
+#mural-mensagens {
+  display: grid;
+  gap: 14px;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+#mural-mensagens .ranking-item,
+#mural-mensagens .mural-carta-item {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 18px 20px 16px;
+  background: #fffdf9;
+  border: 1px solid #ead8cb;
+  border-left: 4px solid #c99781;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(74, 46, 37, 0.08);
+  text-align: left;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#mural-mensagens .ranking-item:nth-child(even),
+#mural-mensagens .mural-carta-item:nth-child(even) {
+  border-left-color: #d8b29e;
+  transform: rotate(-0.4deg);
+}
+
+#mural-mensagens .ranking-item:nth-child(odd),
+#mural-mensagens .mural-carta-item:nth-child(odd) {
+  transform: rotate(0.4deg);
+}
+
+#mural-mensagens .ranking-item:hover,
+#mural-mensagens .mural-carta-item:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 14px 28px rgba(74, 46, 37, 0.14);
+}
+
+#mural-mensagens .ranking-item strong,
+#mural-mensagens .mural-carta-item strong {
+  color: #6b4335;
+  font-size: 0.96rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#mural-mensagens .ranking-item strong::before,
+#mural-mensagens .mural-carta-item strong::before {
+  content: "✉";
+  color: #b07d67;
+  font-size: 1rem;
+}
+
+#mural-mensagens .ranking-item p,
+#mural-mensagens .mural-carta-item p {
+  margin: 0;
+  color: #4f372e;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  line-height: 1.6;
+  font-size: 0.96rem;
+}
