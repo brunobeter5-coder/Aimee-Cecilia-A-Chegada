@@ -1,5 +1,4 @@
-﻿
-import express from "express";
+﻿import express from "express";
 import dotenv from "dotenv";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -98,6 +97,30 @@ function centavos(valor) {
 
 function validarEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ""));
+}
+
+function garantirConvidado(convidadoIdRaw, nomeRaw, apelidoRaw) {
+  const idNum = Number(convidadoIdRaw);
+  const nomeLimpo = String(nomeRaw || apelidoRaw || "Convidado").trim().slice(0, 80) || "Convidado";
+  const apelidoLimpo = String(apelidoRaw || nomeLimpo).trim().slice(0, 60) || nomeLimpo;
+
+  if (Number.isInteger(idNum) && idNum > 0) {
+    const existente = db
+      .prepare("SELECT id, nome, apelido FROM convidados WHERE id = ?")
+      .get(idNum);
+
+    if (existente) {
+      return existente.id;
+    }
+  }
+
+  const token = `auto-${crypto.randomUUID()}`;
+  const inserido = db.prepare(`
+    INSERT INTO convidados (nome, apelido, token)
+    VALUES (?, ?, ?)
+  `).run(nomeLimpo, apelidoLimpo, token);
+
+  return Number(inserido.lastInsertRowid);
 }
 
 /*
@@ -242,20 +265,13 @@ app.get("/api/status", (req, res) => {
 });
 
 /*
-  CADASTRO DE CONVIDADOS
+  CADASTRO DE CONVIDADOS (ABERTO PARA QUALQUER VISITANTE)
 */
 
 app.post("/api/convidados", (req, res) => {
   try {
-    const nome = String(req.body?.nome || "").trim().slice(0, 80);
-    const apelido = String(req.body?.apelido || nome).trim().slice(0, 60);
-
-    if (!nome) {
-      return res.status(400).json({
-        erro: "Informe seu nome para entrar."
-      });
-    }
-
+    const nome = String(req.body?.nome || "Convidado").trim().slice(0, 80) || "Convidado";
+    const apelido = String(req.body?.apelido || nome).trim().slice(0, 60) || nome;
     const token = crypto.randomUUID();
 
     const resultado = db.prepare(`
@@ -328,28 +344,19 @@ app.get("/api/ranking", (req, res) => {
 
 app.post("/api/pedidos", (req, res) => {
   try {
-    const convidadoId = Number(req.body?.convidadoId);
     const itens = req.body?.itens;
 
-    if (
-      !Number.isInteger(convidadoId) ||
-      convidadoId <= 0 ||
-      !Array.isArray(itens) ||
-      itens.length === 0 ||
-      itens.length > 50
-    ) {
+    if (!Array.isArray(itens) || itens.length === 0 || itens.length > 50) {
       return res.status(400).json({
-        erro: "Convidado e itens válidos são obrigatórios."
+        erro: "Itens válidos são obrigatórios."
       });
     }
 
-    const convidado = db
-      .prepare("SELECT id FROM convidados WHERE id = ?")
-      .get(convidadoId);
-
-    if (!convidado) {
-      return res.status(404).json({ erro: "Convidado não encontrado." });
-    }
+    const convidadoId = garantirConvidado(
+      req.body?.convidadoId,
+      req.body?.nome || req.body?.convidadoNome,
+      req.body?.apelido
+    );
 
     let total = 0;
     const itensValidados = [];
@@ -439,6 +446,7 @@ app.post("/api/pedidos", (req, res) => {
 
       res.status(201).json({
         pedidoId,
+        convidadoId,
         total,
         status: "pendente"
       });
@@ -780,7 +788,11 @@ app.post("/api/mensagens", (req, res) => {
     ).trim().slice(0, 60) || "Convidado";
 
     const pedidoId = Number(req.body?.pedidoId) || null;
-    const convidadoId = Number(req.body?.convidadoId) || null;
+    const convidadoIdRaw = Number(req.body?.convidadoId) || null;
+    const convidadoExiste = convidadoIdRaw
+      ? db.prepare("SELECT id FROM convidados WHERE id = ?").get(convidadoIdRaw)
+      : null;
+    const convidadoId = convidadoExiste ? convidadoExiste.id : null;
 
     if (!texto) {
       return res.status(400).json({
