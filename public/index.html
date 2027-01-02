@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aimée Cecília — A Chegada!</title>
-  <link rel="stylesheet" href="/css/style.css?v=202701012120" />
+  <link rel="stylesheet" href="/css/style.css?v=202701012126" />
   <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
 <body>
@@ -99,6 +99,35 @@
       <h2>💖 Quem já participou</h2>
       <p class="ranking-sub">Obrigado a todos que já confirmaram seu carinho para a Aimée Cecília.</p>
       <div id="ranking-lista" class="ranking-lista"></div>
+    </section>
+
+        <section class="bolao-section" aria-label="Bolão da Aimée Cecília">
+      <h2>🎲 Bolão da Aimée Cecília</h2>
+      <p class="ranking-sub">Dê seu palpite! Quando nossa princesa chegar, vamos ver quem chegou mais perto 💖</p>
+
+      <form id="form-bolao" class="bolao-form" onsubmit="enviarPalpiteBolao(event)">
+        <div class="bolao-grid">
+          <label class="bolao-campo">
+            <span>Peso (kg)</span>
+            <input type="text" id="bolao-peso" placeholder="Ex: 3,250 kg" maxlength="15" required />
+          </label>
+          <label class="bolao-campo">
+            <span>Tamanho (cm)</span>
+            <input type="text" id="bolao-tamanho" placeholder="Ex: 49 cm" maxlength="12" required />
+          </label>
+          <label class="bolao-campo">
+            <span>Horário</span>
+            <input type="time" id="bolao-hora" required />
+          </label>
+        </div>
+
+        <button type="submit" id="btn-enviar-bolao" class="btn-add">
+          DEIXAR MEU PALPITE
+        </button>
+        <p id="status-bolao" class="checkout-hint" aria-live="polite"></p>
+      </form>
+
+      <div id="bolao-lista" class="bolao-lista"></div>
     </section>
 
     <section class="ranking-section">
@@ -245,9 +274,10 @@
     </aside>
   </div>
 
-  <script src="/js/script.js?v=202701012120"></script>
+  <script src="/js/script.js?v=202701012126"></script>
 </body>
 </html>
+
 
 
 

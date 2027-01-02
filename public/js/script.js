@@ -1226,3 +1226,105 @@ async function enviarMensagemMural() {
   tick();
   setInterval(tick, 1000);
 })();
+
+/*
+  BOLÃO DA AIMÉE CECÍLIA (Peso, Tamanho e Horário)
+*/
+function renderizarPalpitesLocais() {
+  const box = elemento("bolao-lista");
+  if (!box) return;
+
+  let palpites = [];
+  try {
+    palpites = JSON.parse(localStorage.getItem("aimee_bolao") || "[]");
+  } catch {
+    palpites = [];
+  }
+
+  if (!palpites.length) {
+    box.innerHTML = "";
+    return;
+  }
+
+  box.innerHTML = palpites.map((p) => {
+    const seguro = (v) => (typeof escapeHtml === "function" ? escapeHtml(String(v || "")) : String(v || ""));
+    return `
+      <div class="bolao-item">
+        <strong>🎲 ${seguro(p.autor)}</strong>
+        <div class="bolao-tags">
+          <span class="bolao-tag">⚖️ ${seguro(p.peso)}</span>
+          <span class="bolao-tag">📏 ${seguro(p.tamanho)}</span>
+          <span class="bolao-tag">⏰ ${seguro(p.hora)}</span>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function enviarPalpiteBolao(event) {
+  event.preventDefault();
+
+  const pesoEl = elemento("bolao-peso");
+  const tamanhoEl = elemento("bolao-tamanho");
+  const horaEl = elemento("bolao-hora");
+  const statusEl = elemento("status-bolao");
+  const btn = elemento("btn-enviar-bolao");
+
+  const peso = (pesoEl?.value || "").trim();
+  const tamanho = (tamanhoEl?.value || "").trim();
+  const hora = (horaEl?.value || "").trim();
+
+  if (!peso || !tamanho || !hora) {
+    if (statusEl) statusEl.textContent = "Preencha peso, tamanho e horário para registrar seu palpite.";
+    return;
+  }
+
+  const convidado = JSON.parse(localStorage.getItem("aimee_convidado") || "null");
+  const autor = (convidado?.apelido || convidado?.nome || "Convidado").trim();
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "SALVANDO...";
+  }
+  if (statusEl) statusEl.textContent = "";
+
+  const textoMensagem = `🎲 Meu palpite no Bolão da Aimée Cecília: Peso ${peso} | Tamanho ${tamanho} | Horário ${hora}`;
+
+  try {
+    await fetch("/api/mensagens", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        texto: textoMensagem,
+        autor,
+        convidadoId: convidado?.id || null
+      })
+    });
+
+    let palpites = [];
+    try {
+      palpites = JSON.parse(localStorage.getItem("aimee_bolao") || "[]");
+    } catch {
+      palpites = [];
+    }
+    palpites.unshift({ autor, peso, tamanho, hora });
+    localStorage.setItem("aimee_bolao", JSON.stringify(palpites.slice(0, 20)));
+
+    renderizarPalpitesLocais();
+    if (typeof carregarMensagens === "function") await carregarMensagens();
+
+    if (pesoEl) pesoEl.value = "";
+    if (tamanhoEl) tamanhoEl.value = "";
+    if (horaEl) horaEl.value = "";
+    if (statusEl) statusEl.textContent = "Palpite registrado no Bolão e no Mural de Carinhos! 💖";
+  } catch (err) {
+    if (statusEl) statusEl.textContent = "Não foi possível salvar agora. Tente novamente.";
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "DEIXAR MEU PALPITE";
+    }
+  }
+}
+
+renderizarPalpitesLocais();

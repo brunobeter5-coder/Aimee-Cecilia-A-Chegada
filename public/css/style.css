@@ -739,3 +739,122 @@ body {
     font-size: 1.55rem;
   }
 }
+
+/* === BOLÃO DA AIMÉE CECÍLIA === */
+.bolao-section {
+  max-width: 680px;
+  margin: 22px auto;
+  padding: 22px 18px;
+  text-align: center;
+  background: rgba(255, 252, 250, 0.85);
+  border: 1px solid rgba(232, 202, 206, 0.78);
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(138, 86, 86, 0.08);
+}
+
+.bolao-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.bolao-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.bolao-campo {
+  display: grid;
+  gap: 5px;
+  text-align: left;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #7c5648;
+}
+
+.bolao-campo input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid #dfc6b6;
+  background: #fffdfb;
+  color: #4a2e25;
+  font-size: 0.96rem;
+  font-family: Georgia, "Times New Roman", serif;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bolao-campo input:focus {
+  outline: none;
+  border-color: #b07d67;
+  box-shadow: 0 0 0 3px rgba(176, 125, 103, 0.18);
+}
+
+#btn-enviar-bolao {
+  justify-self: center;
+  padding: 11px 28px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c0848a, #9c6269);
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(156, 98, 105, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btn-enviar-bolao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(156, 98, 105, 0.32);
+}
+
+.bolao-lista {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bolao-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #fffdf9;
+  border: 1px solid #ead8cb;
+  border-left: 4px solid #d49aa2;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 0.92rem;
+  color: #4f372e;
+}
+
+.bolao-item strong {
+  color: #6b4335;
+}
+
+.bolao-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.bolao-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #fceef0;
+  border: 1px solid #e6c6ca;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #7c4c52;
+}
+
+@media (max-width: 560px) {
+  .bolao-grid {
+    grid-template-columns: 1fr;
+  }
+}
