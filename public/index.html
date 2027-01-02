@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aimée Cecília — A Chegada!</title>
-  <link rel="stylesheet" href="/css/style.css?v=202701012126" />
+  <link rel="stylesheet" href="/css/style.css?v=202701012135" />
   <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
 <body>
@@ -85,6 +85,25 @@
         </div>
       </div>
       <p class="countdown-msg hidden" id="cd-mensagem-chegada">💖 Chegou o grande dia da nossa Aimée Cecília!</p>
+    </section>
+
+        <section class="share-section" aria-label="Compartilhar convite da Aimée Cecília">
+      <p class="share-texto">Quer chamar mais alguém da família para ver a cartinha e o bolão?</p>
+      <div class="share-acoes">
+        <a
+          id="btn-share-whatsapp"
+          class="btn-share-wpp"
+          href="https://wa.me/?text=Oi!%20Veja%20o%20cantinho%20da%20Aim%C3%A9e%20Cec%C3%ADlia%20e%20deixe%20seu%20recado%20e%20palpite%3A%20https%3A%2F%2Faimee-cecilia-a-chegada.onrender.com%2F"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          💬 Compartilhar no WhatsApp
+        </a>
+        <button type="button" id="btn-copiar-link" class="btn-copiar-link" onclick="copiarLinkSite()">
+          🔗 Copiar link
+        </button>
+      </div>
+      <p id="status-share" class="checkout-hint" aria-live="polite"></p>
     </section>
 
     <section class="aviso-lista">
@@ -274,9 +293,11 @@
     </aside>
   </div>
 
-  <script src="/js/script.js?v=202701012126"></script>
+  <script src="/js/script.js?v=202701012135"></script>
 </body>
 </html>
+
+
 
 
 

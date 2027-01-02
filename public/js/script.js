@@ -1328,3 +1328,58 @@ async function enviarPalpiteBolao(event) {
 }
 
 renderizarPalpitesLocais();
+
+/*
+  COMPARTILHAR WHATSAPP E COPIAR LINK
+*/
+(function configurarShareAimee() {
+  const linkWpp = document.getElementById("btn-share-whatsapp");
+  if (!linkWpp) return;
+  const urlAtual = window.location.origin + "/";
+  const texto = `Oi! Veja o cantinho da Aimée Cecília, abra sua cartinha e deixe seu recado ou palpite: ${urlAtual}`;
+  linkWpp.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+})();
+
+async function copiarLinkSite() {
+  const url = window.location.origin + "/";
+  const statusEl = elemento("status-share");
+  const btn = elemento("btn-copiar-link");
+
+  let copiou = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(url);
+      copiou = true;
+    } catch {
+      copiou = false;
+    }
+  }
+
+  if (!copiou) {
+    const inputTmp = document.createElement("input");
+    inputTmp.value = url;
+    document.body.appendChild(inputTmp);
+    inputTmp.select();
+    inputTmp.setSelectionRange(0, 99999);
+    try {
+      copiou = document.execCommand("copy");
+    } catch {
+      copiou = false;
+    }
+    inputTmp.remove();
+  }
+
+  if (statusEl) {
+    statusEl.textContent = copiou
+      ? "Link copiado! Agora é só colar no WhatsApp."
+      : `Copie o link: ${url}`;
+  }
+
+  if (btn && copiou) {
+    const textoOriginal = btn.textContent;
+    btn.textContent = "✅ Link copiado!";
+    setTimeout(() => {
+      btn.textContent = textoOriginal;
+    }, 2000);
+  }
+}
