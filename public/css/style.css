@@ -923,3 +923,189 @@ body {
   transform: translateY(-2px);
   border-color: #b07d67;
 }
+
+/* === DIVISORES, SIGNIFICADO DO NOME E GUIA DE TAMANHOS === */
+.divisor-infantil {
+  max-width: 520px;
+  margin: 22px auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+}
+
+.divisor-linha {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(204, 148, 156, 0.65), transparent);
+}
+
+.divisor-icones {
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  opacity: 0.9;
+}
+
+.significado-section,
+.guia-tamanhos-section {
+  position: relative;
+  max-width: 680px;
+  margin: 18px auto;
+  padding: 24px 18px;
+  text-align: center;
+  background: rgba(255, 252, 250, 0.86);
+  border: 1px solid rgba(232, 202, 206, 0.78);
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(138, 86, 86, 0.08);
+}
+
+.selo-canto {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  font-size: 1.5rem;
+  filter: drop-shadow(0 4px 6px rgba(140, 88, 92, 0.18));
+  animation: flutuarSuave 4s ease-in-out infinite;
+}
+
+@keyframes flutuarSuave {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+.infantil-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #a67178;
+}
+
+.infantil-titulo {
+  margin: 0 0 14px;
+  font-size: 1.25rem;
+  color: #5b3b34;
+}
+
+.significado-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.significado-card {
+  padding: 18px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fcf1f2 100%);
+  border: 1px solid #ead0d4;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.ilustra-circulo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #ecd4d8;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 14px rgba(160, 104, 110, 0.1);
+}
+
+.significado-card h3 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  color: #6b4335;
+}
+
+.origem-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #fceef0;
+  border: 1px solid #e6c6ca;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #8c565d;
+}
+
+.significado-card p {
+  margin: 2px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: #5c4036;
+}
+
+.guia-sub {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: #7c5648;
+}
+
+.tamanhos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tamanho-card {
+  padding: 14px 10px;
+  border-radius: 16px;
+  background: #fffdf9;
+  border: 1px solid #ead6cc;
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tamanho-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(138, 86, 86, 0.1);
+}
+
+.tamanho-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3cbd2, #e5aeb8);
+  color: #5e3338;
+  font-weight: 800;
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.tamanho-card h4 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #5b3b34;
+}
+
+.tamanho-peso {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #9c6269;
+}
+
+.tamanho-card small {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: #7e5c52;
+}
+
+@media (max-width: 600px) {
+  .significado-grid {
+    grid-template-columns: 1fr;
+  }
+  .tamanhos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
