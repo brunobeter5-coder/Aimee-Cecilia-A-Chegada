@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aimée Cecília — A Chegada!</title>
-  <link rel="stylesheet" href="/css/style.css?v=202701012155" />
+  <link rel="stylesheet" href="/css/style.css?v=202701012213" />
   <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
 <body>
@@ -197,6 +197,110 @@
       </div>
     </section>
 
+        <div class="divisor-infantil" aria-hidden="true">
+      <span class="divisor-linha"></span>
+      <span class="divisor-icones">😂 🎁 ✨ 🎀 😂</span>
+      <span class="divisor-linha"></span>
+    </div>
+
+    <section class="divertidos-section" aria-label="Presentes divertidos para descontrair">
+      <p class="infantil-eyebrow">😄 Só para descontrair</p>
+      <h2 class="infantil-titulo">Presentes Divertidos</h2>
+      <p class="guia-sub">Passa o dedo ou o mouse para pausar e dar umas risadas com a gente:</p>
+
+      <div class="divertidos-janela">
+        <div class="divertidos-trilho">
+          <!-- Card 1 -->
+          <article class="divertido-card">
+            <div class="divertido-arte arte-rosa" aria-hidden="true">🧖‍♀️</div>
+            <h3>Dia de Spa para a Mamãe</h3>
+            <p class="divertido-desc">Vale silêncio, escalda-pés e 1 hora de paz garantida.</p>
+            <span class="divertido-preco">R$ 150,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Dia de Spa para a Mamãe', '150,00')">Quero dar esse 😂</button>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="divertido-card">
+            <div class="divertido-arte arte-azul" aria-hidden="true">😴</div>
+            <h3>Protetor de Sono contra Ronco do Papai</h3>
+            <p class="divertido-desc">Kit emergência: tampão de ouvido + fé no coração.</p>
+            <span class="divertido-preco">R$ 50,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Protetor de Sono contra Ronco do Papai', '50,00')">Quero dar esse 😂</button>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="divertido-card">
+            <div class="divertido-arte arte-amarelo" aria-hidden="true">🎁</div>
+            <h3>Só uma Lembrancinha, Não Repara Não</h3>
+            <p class="divertido-desc">Clássico de quem vai com amor e bom humor.</p>
+            <span class="divertido-preco">R$ 30,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Só uma Lembrancinha, Não Repara Não', '30,00')">Quero dar esse 😂</button>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="divertido-card">
+            <div class="divertido-arte arte-lilas" aria-hidden="true">☕</div>
+            <h3>Auxílio-Café para Madrugada</h3>
+            <p class="divertido-desc">Combustível oficial para os primeiros meses da Aimée.</p>
+            <span class="divertido-preco">R$ 40,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Auxílio-Café para Madrugada', '40,00')">Quero dar esse 😂</button>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="divertido-card">
+            <div class="divertido-arte arte-pessego" aria-hidden="true">🧼</div>
+            <h3>Curso Intensivo de Trocar Fralda</h3>
+            <p class="divertido-desc">Nível avançado: sem sustos e sem vazar.</p>
+            <span class="divertido-preco">R$ 60,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Curso Intensivo de Trocar Fralda', '60,00')">Quero dar esse 😂</button>
+          </article>
+
+          <!-- DUPLICADOS PARA LOOP INFINITO SUAVE -->
+          <article class="divertido-card" aria-hidden="true">
+            <div class="divertido-arte arte-rosa">🧖‍♀️</div>
+            <h3>Dia de Spa para a Mamãe</h3>
+            <p class="divertido-desc">Vale silêncio, escalda-pés e 1 hora de paz garantida.</p>
+            <span class="divertido-preco">R$ 150,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Dia de Spa para a Mamãe', '150,00')">Quero dar esse 😂</button>
+          </article>
+
+          <article class="divertido-card" aria-hidden="true">
+            <div class="divertido-arte arte-azul">😴</div>
+            <h3>Protetor de Sono contra Ronco do Papai</h3>
+            <p class="divertido-desc">Kit emergência: tampão de ouvido + fé no coração.</p>
+            <span class="divertido-preco">R$ 50,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Protetor de Sono contra Ronco do Papai', '50,00')">Quero dar esse 😂</button>
+          </article>
+
+          <article class="divertido-card" aria-hidden="true">
+            <div class="divertido-arte arte-amarelo">🎁</div>
+            <h3>Só uma Lembrancinha, Não Repara Não</h3>
+            <p class="divertido-desc">Clássico de quem vai com amor e bom humor.</p>
+            <span class="divertido-preco">R$ 30,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Só uma Lembrancinha, Não Repara Não', '30,00')">Quero dar esse 😂</button>
+          </article>
+
+          <article class="divertido-card" aria-hidden="true">
+            <div class="divertido-arte arte-lilas">☕</div>
+            <h3>Auxílio-Café para Madrugada</h3>
+            <p class="divertido-desc">Combustível oficial para os primeiros meses da Aimée.</p>
+            <span class="divertido-preco">R$ 40,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Auxílio-Café para Madrugada', '40,00')">Quero dar esse 😂</button>
+          </article>
+
+          <article class="divertido-card" aria-hidden="true">
+            <div class="divertido-arte arte-pessego">🧼</div>
+            <h3>Curso Intensivo de Trocar Fralda</h3>
+            <p class="divertido-desc">Nível avançado: sem sustos e sem vazar.</p>
+            <span class="divertido-preco">R$ 60,00</span>
+            <button type="button" class="btn-divertido" onclick="escolherPresenteDivertido('Curso Intensivo de Trocar Fralda', '60,00')">Quero dar esse 😂</button>
+          </article>
+        </div>
+      </div>
+
+      <p id="status-divertido" class="checkout-hint" aria-live="polite"></p>
+    </section>
+
     <section class="bolao-section" aria-label="Bolão da Aimée Cecília">
       <h2>🎲 Bolão da Aimée Cecília</h2>
       <p class="ranking-sub">Dê seu palpite! Quando nossa princesa chegar, vamos ver quem chegou mais perto 💖</p>
@@ -370,9 +474,10 @@
     </aside>
   </div>
 
-  <script src="/js/script.js?v=202701012155"></script>
+  <script src="/js/script.js?v=202701012213"></script>
 </body>
 </html>
+
 
 
 

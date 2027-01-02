@@ -1384,3 +1384,17 @@ async function copiarLinkSite() {
   }
 }
 
+
+/*
+  PRESENTES DIVERTIDOS
+*/
+function escolherPresenteDivertido(nome, preco) {
+  const statusEl = elemento("status-divertido");
+  const msg = `Você escolheu a brincadeira "${nome}" (R$ ${preco}) 😂💖 Se quiser entrar na zoeira de verdade, é só mandar esse mimo no Pix ou deixar o nome dele no Mural!`;
+
+  if (statusEl) {
+    statusEl.textContent = msg;
+  } else {
+    alert(msg);
+  }
+}
