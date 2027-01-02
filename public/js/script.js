@@ -1168,3 +1168,61 @@ async function enviarMensagemMural() {
     }
   }
 }
+
+/*
+  CONTAGEM REGRESSIVA (ROLETA) - 13/03/2027
+*/
+(function iniciarContagemRegressiva() {
+  const alvo = new Date("2027-03-13T00:00:00-03:00").getTime();
+
+  const ids = {
+    dias: "cd-dias",
+    horas: "cd-horas",
+    minutos: "cd-minutos",
+    segundos: "cd-segundos"
+  };
+
+  const ultimoValor = {};
+
+  function atualizarRoleta(id, valor) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const texto = String(valor).padStart(2, "0");
+    if (ultimoValor[id] === texto) return;
+
+    ultimoValor[id] = texto;
+    el.textContent = texto;
+    el.classList.remove("girando");
+    void el.offsetWidth;
+    el.classList.add("girando");
+  }
+
+  function tick() {
+    const agora = Date.now();
+    const diff = alvo - agora;
+    const msgEl = document.getElementById("cd-mensagem-chegada");
+
+    if (diff <= 0) {
+      atualizarRoleta(ids.dias, 0);
+      atualizarRoleta(ids.horas, 0);
+      atualizarRoleta(ids.minutos, 0);
+      atualizarRoleta(ids.segundos, 0);
+      if (msgEl) msgEl.classList.remove("hidden");
+      return;
+    }
+
+    const totalSeg = Math.floor(diff / 1000);
+    const dias = Math.floor(totalSeg / 86400);
+    const horas = Math.floor((totalSeg % 86400) / 3600);
+    const minutos = Math.floor((totalSeg % 3600) / 60);
+    const segundos = totalSeg % 60;
+
+    atualizarRoleta(ids.dias, dias);
+    atualizarRoleta(ids.horas, horas);
+    atualizarRoleta(ids.minutos, minutos);
+    atualizarRoleta(ids.segundos, segundos);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();

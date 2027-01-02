@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aimée Cecília — A Chegada!</title>
-  <link rel="stylesheet" href="/css/style.css?v=202701011522" />
+  <link rel="stylesheet" href="/css/style.css?v=202701012120" />
   <script src="https://sdk.mercadopago.com/js/v2"></script>
 </head>
 <body>
@@ -62,6 +62,30 @@
         🛒 <span id="qtd-carrinho">0</span>
       </button>
     </header>
+
+        <section class="countdown-section" aria-label="Contagem regressiva para a chegada da Aimée Cecília">
+      <p class="countdown-eyebrow">🍼 Chegada prevista · 13 de março de 2027</p>
+      <h2 class="countdown-titulo">Faltam para conhecermos a Aimée Cecília</h2>
+      <div class="countdown-grid" id="countdown-roleta">
+        <div class="countdown-card">
+          <div class="roleta-janela"><span class="roleta-num" id="cd-dias">00</span></div>
+          <small>Dias</small>
+        </div>
+        <div class="countdown-card">
+          <div class="roleta-janela"><span class="roleta-num" id="cd-horas">00</span></div>
+          <small>Horas</small>
+        </div>
+        <div class="countdown-card">
+          <div class="roleta-janela"><span class="roleta-num" id="cd-minutos">00</span></div>
+          <small>Minutos</small>
+        </div>
+        <div class="countdown-card">
+          <div class="roleta-janela"><span class="roleta-num" id="cd-segundos">00</span></div>
+          <small>Segundos</small>
+        </div>
+      </div>
+      <p class="countdown-msg hidden" id="cd-mensagem-chegada">💖 Chegou o grande dia da nossa Aimée Cecília!</p>
+    </section>
 
     <section class="aviso-lista">
       Lista de presentes virtual: cada item é uma referência do que compraremos com o valor arrecadado para nossa princesa.
@@ -221,9 +245,10 @@
     </aside>
   </div>
 
-  <script src="/js/script.js?v=202701011522"></script>
+  <script src="/js/script.js?v=202701012120"></script>
 </body>
 </html>
+
 
 
 
