@@ -277,7 +277,7 @@ function renderizarCatalogo() {
   const lista =
     categoriaAtiva === "Todas"
       ? produtos
-      : produtos.filter((p) => p.categoria === categoriaAtiva);
+      : produtos.filter((p) => String(p?.categoria || "").toLowerCase() !== "presentes divertidos" &&  p.categoria === categoriaAtiva);
 
   if (!lista.length) {
     catalogo.innerHTML = `
@@ -1440,4 +1440,5 @@ function escolherPresenteDivertido(nome, preco) {
     statusEl.textContent = `"${prodReal.nome}" (${moeda(prodReal.preco ?? precoNum)}) foi adicionado ao carrinho!`;
   }
 }
+
 
