@@ -231,7 +231,7 @@ async function carregarProdutos() {
   const categorias = [
     "Todas",
     ...new Set(produtos.map((p) => p.categoria).filter(Boolean))
-  ];
+  ].filter((c) => String(c || "").trim().toLowerCase() !== "presentes divertidos");
 
   if (!categorias.includes(categoriaAtiva)) {
     categoriaAtiva = "Todas";
@@ -274,10 +274,13 @@ function renderizarCatalogo() {
   const catalogo = elemento("catalogo");
   if (!catalogo) return;
 
+  const produtosVitrine = produtos.filter(
+    (p) => String(p?.categoria || "").trim().toLowerCase() !== "presentes divertidos"
+  );
   const lista =
     categoriaAtiva === "Todas"
-      ? produtos
-      : produtos.filter((p) => String(p?.categoria || "").toLowerCase() !== "presentes divertidos" &&  p.categoria === categoriaAtiva);
+      ? produtosVitrine
+      : produtosVitrine.filter((p) => p.categoria === categoriaAtiva);
 
   if (!lista.length) {
     catalogo.innerHTML = `
@@ -1440,5 +1443,6 @@ function escolherPresenteDivertido(nome, preco) {
     statusEl.textContent = `"${prodReal.nome}" (${moeda(prodReal.preco ?? precoNum)}) foi adicionado ao carrinho!`;
   }
 }
+
 
 
