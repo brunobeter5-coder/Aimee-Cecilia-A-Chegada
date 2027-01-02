@@ -188,7 +188,7 @@ async function entrar() {
     mostrarErro(err.message);
   } finally {
     btn.disabled = false;
-    btn.textContent = "ENTRAR NO SHOPPING";
+    btn.textContent = "Entrar no Chá de Bebê da Aimée";
   }
 }
 
@@ -1383,3 +1383,4 @@ async function copiarLinkSite() {
     }, 2000);
   }
 }
+
