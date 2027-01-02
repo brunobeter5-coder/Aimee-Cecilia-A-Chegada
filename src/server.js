@@ -842,6 +842,44 @@ app.use((err, req, res, next) => {
   res.status(500).json({ erro: "Erro interno do servidor." });
 });
 
+
+/*
+  SEED: PRESENTES DIVERTIDOS (IDs reais no SQLite para checkout/Pix)
+*/
+try {
+  const presentesDivertidosSeed = [
+    { nome: "Dia de Spa para a Mamãe", preco: 150.00, categoria: "Presentes Divertidos", descricao: "Vale silêncio, escalda-pés e 1 hora de paz garantida.", imagem: "" },
+    { nome: "Protetor de Sono contra Ronco do Papai", preco: 50.00, categoria: "Presentes Divertidos", descricao: "Kit emergência: tampão de ouvido + fé no coração.", imagem: "" },
+    { nome: "Só uma Lembrancinha, Não Repara Não", preco: 30.00, categoria: "Presentes Divertidos", descricao: "Clássico de quem vai com amor e bom humor.", imagem: "" },
+    { nome: "Auxílio-Café para Madrugada", preco: 40.00, categoria: "Presentes Divertidos", descricao: "Combustível oficial para os primeiros meses da Aimée.", imagem: "" },
+    { nome: "Curso Intensivo de Trocar Fralda", preco: 60.00, categoria: "Presentes Divertidos", descricao: "Nível avançado: sem sustos e sem vazar.", imagem: "" }
+  ];
+
+  const cols = db.prepare("PRAGMA table_info(produtos)").all().map((c) => c.name);
+  const existeStmt = db.prepare("SELECT id FROM produtos WHERE LOWER(nome) = LOWER(?) LIMIT 1");
+
+  for (const p of presentesDivertidosSeed) {
+    if (existeStmt.get(p.nome)) continue;
+    const campos = [];
+    const valores = [];
+
+    if (cols.includes("nome")) { campos.push("nome"); valores.push(p.nome); }
+    if (cols.includes("preco")) { campos.push("preco"); valores.push(p.preco); }
+    if (cols.includes("valor")) { campos.push("valor"); valores.push(p.preco); }
+    if (cols.includes("categoria")) { campos.push("categoria"); valores.push(p.categoria); }
+    if (cols.includes("descricao")) { campos.push("descricao"); valores.push(p.descricao); }
+    if (cols.includes("imagem")) { campos.push("imagem"); valores.push(p.imagem); }
+    if (cols.includes("ativo")) { campos.push("ativo"); valores.push(1); }
+
+    if (campos.length >= 2) {
+      const placeholders = campos.map(() => "?").join(", ");
+      db.prepare(`INSERT INTO produtos (${campos.join(", ")}) VALUES (${placeholders})`).run(...valores);
+    }
+  }
+} catch (err) {
+  console.error("Erro no seed de Presentes Divertidos:", err);
+}
+
 app.listen(PORT, () => {
   console.log("---------------------------------------");
   console.log("Aimée Cecília — A Chegada!");

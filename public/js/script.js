@@ -1384,88 +1384,8 @@ async function copiarLinkSite() {
   }
 }
 
-
 /*
-  PRESENTES DIVERTIDOS
-*/
-/*
-  PRESENTES DIVERTIDOS -> CARRINHO / PIX
-*/
-function escolherPresenteDivertido(nome, preco) {
-  const precoNum = Number(
-    String(preco ?? "0")
-      .replace(/\s+/g, "")
-      .replace(/\./g, "")
-      .replace(",", ".")
-  ) || 0;
-
-  const slug = String(nome || "mimo")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-  const itemDivertido = {
-    id: `divertido-${slug}`,
-    nome: `😂 ${nome}`,
-    preco: precoNum,
-    quantidade: 1,
-    categoria: "Presentes Divertidos"
-  };
-
-  // Tenta usar um array global de carrinho se existir (ex.: carrinho / itensCarrinho)
-  const alvoArray =
-    (typeof carrinho !== "undefined" && Array.isArray(carrinho)) ? carrinho :
-    (typeof itensCarrinho !== "undefined" && Array.isArray(itensCarrinho)) ? itensCarrinho :
-    null;
-
-  if (alvoArray) {
-    const existente = alvoArray.find((i) => i && (i.id === itemDivertido.id || i.nome === itemDivertido.nome));
-    if (existente) {
-      existente.quantidade = (Number(existente.quantidade) || 1) + 1;
-    } else {
-      alvoArray.push(itemDivertido);
-    }
-  } else {
-    // Fallback em localStorage caso o carrinho use chave propria
-    const chave = Object.keys(localStorage).find((k) => /carr/i.test(k)) || "aimee_carrinho";
-    let lista = [];
-    try {
-      const parsed = JSON.parse(localStorage.getItem(chave) || "[]");
-      lista = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.itens) ? parsed.itens : []);
-    } catch {
-      lista = [];
-    }
-    const existente = lista.find((i) => i && (i.id === itemDivertido.id || i.nome === itemDivertido.nome));
-    if (existente) {
-      existente.quantidade = (Number(existente.quantidade) || 1) + 1;
-    } else {
-      lista.push(itemDivertido);
-    }
-    localStorage.setItem(chave, JSON.stringify(lista));
-  }
-
-  if (typeof salvarCarrinho === "function") {
-    try { salvarCarrinho(); } catch {}
-  }
-  if (typeof atualizarCarrinhoUI === "function") {
-    try { atualizarCarrinhoUI(); } catch {}
-  }
-  if (typeof toggleCarrinho === "function") {
-    try { toggleCarrinho(true); } catch {
-      try { toggleCarrinho(); } catch {}
-    }
-  }
-
-  const statusEl = elemento("status-divertido");
-  const msg = `"${nome}" (R$ ${preco}) foi adicionado ao carrinho! Finalize no Pix quando quiser.`;
-  if (statusEl) statusEl.textContent = msg;
-}
-
-
-/*
-  PRESENTES DIVERTIDOS -> CARRINHO / PIX
+  PRESENTES DIVERTIDOS -> CARRINHO / PIX (usando ID real do banco)
 */
 function normalizarPrecoDivertido(preco) {
   if (typeof preco === "number" && Number.isFinite(preco)) return preco;
@@ -1480,52 +1400,35 @@ function normalizarPrecoDivertido(preco) {
 
 function escolherPresenteDivertido(nome, preco) {
   const precoNum = normalizarPrecoDivertido(preco);
-  const centavos = Math.round(precoNum * 100);
+  const nomeBusca = String(nome || "").trim().toLowerCase();
 
-  const slug = String(nome || "mimo")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  // Procura o produto real na lista vinda da API (/api/produtos) pelo nome
+  const prodReal = Array.isArray(produtos)
+    ? produtos.find((p) => String(p?.nome || "").toLowerCase().includes(nomeBusca))
+    : null;
 
-  const itemDivertido = {
-    id: `divertido-${slug}`,
-    produtoId: `divertido-${slug}`,
-    nome: `😂 ${nome}`,
-    titulo: `😂 ${nome}`,
-    preco: precoNum,
-    valor: precoNum,
-    precoCentavos: centavos,
-    valorCentavos: centavos,
-    preco_centavos: centavos,
-    quantidade: 1,
-    qtd: 1,
-    categoria: "Presentes Divertidos",
-    tipo: "divertido"
-  };
-
-  if (Array.isArray(carrinho)) {
-    const existente = carrinho.find((i) => i && (i.id === itemDivertido.id || i.nome === itemDivertido.nome));
-    if (existente) {
-      existente.quantidade = (Number(existente.quantidade) || 1) + 1;
-      existente.qtd = existente.quantidade;
-      existente.preco = precoNum;
-      existente.valor = precoNum;
-      existente.precoCentavos = centavos;
-      existente.valorCentavos = centavos;
-      existente.preco_centavos = centavos;
-    } else {
-      carrinho.push(itemDivertido);
+  if (!prodReal) {
+    const statusEl = elemento("status-divertido");
+    if (statusEl) {
+      statusEl.textContent = `O presente "${nome}" ainda está sendo ativado na lista. Tente novamente em instantes!`;
     }
+    return;
   }
 
-  if (typeof salvarCarrinho === "function") {
-    salvarCarrinho();
-  } else if (typeof atualizarCarrinhoUI === "function") {
-    atualizarCarrinhoUI();
+  const existente = carrinho.find((i) => Number(i.id) === Number(prodReal.id));
+  if (existente) {
+    existente.quantidade = (Number(existente.quantidade) || 1) + 1;
+  } else {
+    carrinho.push({
+      id: Number(prodReal.id),
+      nome: prodReal.nome,
+      preco: Number(prodReal.preco ?? precoNum),
+      imagem: prodReal.imagem || "",
+      quantidade: 1
+    });
   }
 
+  salvarCarrinho();
   if (typeof toggleCarrinho === "function") {
     try { toggleCarrinho(true); } catch {
       try { toggleCarrinho(); } catch {}
@@ -1533,6 +1436,8 @@ function escolherPresenteDivertido(nome, preco) {
   }
 
   const statusEl = elemento("status-divertido");
-  const msg = `"${nome}" (${moeda(precoNum)}) foi adicionado ao carrinho!`;
-  if (statusEl) statusEl.textContent = msg;
+  if (statusEl) {
+    statusEl.textContent = `"${prodReal.nome}" (${moeda(prodReal.preco ?? precoNum)}) foi adicionado ao carrinho!`;
+  }
 }
+
