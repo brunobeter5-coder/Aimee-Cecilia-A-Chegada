@@ -1463,3 +1463,76 @@ function escolherPresenteDivertido(nome, preco) {
   if (statusEl) statusEl.textContent = msg;
 }
 
+
+/*
+  PRESENTES DIVERTIDOS -> CARRINHO / PIX
+*/
+function normalizarPrecoDivertido(preco) {
+  if (typeof preco === "number" && Number.isFinite(preco)) return preco;
+  const limpo = String(preco ?? "0")
+    .replace(/R\$\s*/gi, "")
+    .replace(/\s+/g, "")
+    .replace(/\.(?=\d{3}(?:\D|$))/g, "")
+    .replace(",", ".");
+  const n = Number(limpo);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function escolherPresenteDivertido(nome, preco) {
+  const precoNum = normalizarPrecoDivertido(preco);
+  const centavos = Math.round(precoNum * 100);
+
+  const slug = String(nome || "mimo")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const itemDivertido = {
+    id: `divertido-${slug}`,
+    produtoId: `divertido-${slug}`,
+    nome: `😂 ${nome}`,
+    titulo: `😂 ${nome}`,
+    preco: precoNum,
+    valor: precoNum,
+    precoCentavos: centavos,
+    valorCentavos: centavos,
+    preco_centavos: centavos,
+    quantidade: 1,
+    qtd: 1,
+    categoria: "Presentes Divertidos",
+    tipo: "divertido"
+  };
+
+  if (Array.isArray(carrinho)) {
+    const existente = carrinho.find((i) => i && (i.id === itemDivertido.id || i.nome === itemDivertido.nome));
+    if (existente) {
+      existente.quantidade = (Number(existente.quantidade) || 1) + 1;
+      existente.qtd = existente.quantidade;
+      existente.preco = precoNum;
+      existente.valor = precoNum;
+      existente.precoCentavos = centavos;
+      existente.valorCentavos = centavos;
+      existente.preco_centavos = centavos;
+    } else {
+      carrinho.push(itemDivertido);
+    }
+  }
+
+  if (typeof salvarCarrinho === "function") {
+    salvarCarrinho();
+  } else if (typeof atualizarCarrinhoUI === "function") {
+    atualizarCarrinhoUI();
+  }
+
+  if (typeof toggleCarrinho === "function") {
+    try { toggleCarrinho(true); } catch {
+      try { toggleCarrinho(); } catch {}
+    }
+  }
+
+  const statusEl = elemento("status-divertido");
+  const msg = `"${nome}" (${moeda(precoNum)}) foi adicionado ao carrinho!`;
+  if (statusEl) statusEl.textContent = msg;
+}
